@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 задач, которые ИИ уже сейчас делает за вас — Анна Райская</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f8fc;
+  --bg-soft: #e8f1fb;
+  --ink: #0a2540;
+  --ink-soft: #3d5878;
+  --ink-muted: #6b8aae;
+  --ink-light: #a4b8d1;
+  --accent: #1e6bd4;
+  --accent-deep: #0d4a9c;
+  --cyan: #38b6ff;
+  --cyan-soft: #c5e6ff;
+  --cyan-bg: #eff7ff;
+  --white: #ffffff;
+  --line: #d9e6f4;
+  --line-soft: #ecf2f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 900px 700px at 90% -5%, rgba(56, 182, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 800px 600px at 5% 100%, rgba(30, 107, 212, 0.06), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* HERO */
+.hero { padding: 80px 0 60px; text-align: center; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 100px; padding: 8px 18px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft);
+  margin-bottom: 28px;
+  box-shadow: 0 2px 8px rgba(13, 74, 156, 0.06);
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px; background: var(--cyan);
+  border-radius: 50%; box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.2);
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(34px, 5.5vw, 52px);
+  font-weight: 500; line-height: 1.08; letter-spacing: -0.02em;
+  color: var(--ink); margin-bottom: 20px;
+}
+
+.hero h1 em {
+  font-style: italic; font-weight: 400;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 18px; line-height: 1.55; color: var(--ink-soft);
+  max-width: 560px; margin: 0 auto 32px;
+}
+
+.hero-meta {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 12px 24px; background: var(--white);
+  border: 1px solid var(--line); border-radius: 12px;
+  font-size: 14px; color: var(--ink-soft); font-weight: 500;
+  box-shadow: 0 4px 16px rgba(13, 74, 156, 0.04);
+}
+
+.hero-meta strong { color: var(--accent); font-weight: 700; }
+.hero-meta .divider { width: 1px; height: 14px; background: var(--line); }
+
+/* INTRO */
+.intro {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 40px; margin-bottom: 80px;
+  box-shadow: 0 8px 32px rgba(13, 74, 156, 0.04);
+}
+
+.intro-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+}
+
+.intro h2 {
+  font-family: 'Fraunces', serif; font-size: 32px;
+  font-weight: 500; font-style: italic; color: var(--ink);
+  margin-bottom: 20px; letter-spacing: -0.01em;
+}
+
+.intro p {
+  font-size: 17px; line-height: 1.65; color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.intro p:last-of-type { margin-bottom: 0; }
+.intro p strong { color: var(--ink); font-weight: 700; }
+
+.intro .poehali {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  font-style: italic; font-weight: 500; color: var(--accent);
+  margin-top: 24px; margin-bottom: 0;
+}
+
+/* TASK */
+.task { margin-bottom: 64px; }
+
+.task-header {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+}
+
+.task-num {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  color: var(--white); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 12px rgba(30, 107, 212, 0.25);
+  flex-shrink: 0;
+}
+
+.task-meta {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+
+.task-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(26px, 3.5vw, 34px);
+  font-weight: 500; line-height: 1.2; letter-spacing: -0.015em;
+  color: var(--ink); margin-bottom: 32px;
+}
+
+.task-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+
+/* Quotes */
+.quotes {
+  display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;
+}
+
+.quote {
+  background: var(--white); border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan); border-radius: 12px;
+  padding: 20px 22px;
+}
+
+.quote-head {
+  display: flex; align-items: baseline; gap: 8px;
+  margin-bottom: 10px; flex-wrap: wrap;
+}
+
+.quote-author { font-size: 13px; font-weight: 700; color: var(--ink); }
+.quote-role { font-size: 13px; color: var(--ink-muted); font-style: italic; }
+
+.quote-text {
+  font-family: 'Fraunces', serif; font-size: 16px; line-height: 1.55;
+  color: var(--ink-soft); font-style: italic;
+}
+
+.quote-text::before { content: '«'; color: var(--accent); margin-right: 2px; }
+.quote-text::after { content: '»'; color: var(--accent); margin-left: 2px; }
+
+/* Sub */
+.sub { margin-bottom: 24px; }
+
+.sub-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.sub-label::before {
+  content: ''; width: 18px; height: 2px;
+  background: var(--accent); border-radius: 1px;
+}
+
+.sub p {
+  font-size: 16px; line-height: 1.65;
+  color: var(--ink-soft); margin-bottom: 12px;
+}
+
+.sub p:last-child { margin-bottom: 0; }
+
+/* Before / After */
+.ba-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+
+.ba {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 12px; padding: 18px 20px;
+}
+
+.ba-row {
+  display: grid; grid-template-columns: 70px 1fr; gap: 14px;
+  align-items: baseline;
+}
+
+.ba-row + .ba-row {
+  margin-top: 10px; padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.ba-marker {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ba-row.before .ba-marker { color: var(--ink-light); }
+.ba-row.after .ba-marker { color: var(--accent); }
+
+.ba-text { font-size: 15px; line-height: 1.55; }
+.ba-row.before .ba-text { color: var(--ink-muted); }
+.ba-row.after .ba-text { color: var(--ink); font-weight: 500; }
+
+.ba-arrow { display: inline-block; color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+/* OUTRO */
+.outro {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 40px; margin-bottom: 32px;
+  box-shadow: 0 8px 32px rgba(13, 74, 156, 0.04);
+}
+
+.outro-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+}
+
+.outro h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 500; font-style: italic; color: var(--ink);
+  margin-bottom: 24px; letter-spacing: -0.015em;
+}
+
+.outro p {
+  font-size: 16px; line-height: 1.65; color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.outro p strong { color: var(--ink); font-weight: 700; }
+
+/* Pull quote */
+.pull-quote {
+  background: linear-gradient(135deg, var(--cyan-bg) 0%, var(--bg-soft) 100%);
+  border: 1px solid var(--cyan-soft); border-radius: 16px;
+  padding: 28px; margin: 24px 0; position: relative;
+}
+
+.pull-quote-mark {
+  position: absolute; top: 8px; left: 18px;
+  font-family: 'Fraunces', serif; font-size: 56px; line-height: 1;
+  color: var(--cyan); opacity: 0.4; font-style: italic;
+}
+
+.pull-quote-text {
+  font-family: 'Fraunces', serif; font-size: 19px; line-height: 1.5;
+  color: var(--ink); font-style: italic; font-weight: 500;
+  padding-left: 36px; margin-bottom: 12px;
+}
+
+.pull-quote-attr {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-muted);
+  padding-left: 36px;
+}
+
+/* CTA */
+.cta-section {
+  margin-top: 28px; padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.cta-section h3 {
+  font-family: 'Fraunces', serif; font-size: 24px;
+  font-weight: 500; font-style: italic; color: var(--ink);
+  margin-bottom: 16px; letter-spacing: -0.01em;
+}
+
+.cta-line {
+  font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.4;
+  color: var(--ink); font-weight: 500; margin: 16px 0;
+  padding-left: 16px; border-left: 3px solid var(--cyan);
+}
+
+.cta-line strong { font-weight: 700; color: var(--accent); }
+
+/* Signature */
+.signature {
+  margin-top: 36px; padding-top: 24px;
+  border-top: 1px dashed var(--line);
+}
+
+.signature-meet {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  font-weight: 500; font-style: italic; color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.signature-text {
+  font-family: 'Fraunces', serif; font-size: 15px;
+  font-style: italic; color: var(--ink-soft);
+  line-height: 1.6; margin-bottom: 4px;
+}
+
+.signature-name {
+  font-family: 'Fraunces', serif; font-size: 18px;
+  font-weight: 600; font-style: italic; color: var(--ink);
+  margin-top: 12px;
+}
+
+/* Footer */
+.footer {
+  text-align: center; padding: 32px 0 60px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ink-light);
+}
+
+.footer strong { color: var(--accent); font-weight: 800; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .container { padding: 0 18px; }
+  .hero { padding: 56px 0 40px; }
+  .intro, .outro { padding: 28px 22px; border-radius: 16px; }
+  .hero-sub { font-size: 16px; }
+  .hero-meta { font-size: 12px; padding: 10px 16px; gap: 10px; flex-wrap: wrap; }
+  .intro p, .sub p { font-size: 15px; }
+  .quote { padding: 16px 18px; }
+  .quote-text { font-size: 15px; }
+  .ba { padding: 16px 18px; }
+  .ba-row { grid-template-columns: 60px 1fr; gap: 10px; }
+  .ba-text { font-size: 14px; }
+  .ba-marker { font-size: 9px; }
+  .pull-quote { padding: 24px 20px; }
+  .pull-quote-text { font-size: 17px; padding-left: 28px; }
+  .pull-quote-mark { font-size: 44px; }
+  .pull-quote-attr { padding-left: 28px; }
+  .task { margin-bottom: 48px; }
+  .task-title { font-size: 24px; }
+  .cta-line { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Гайд · ИИ для жизни и работы
+  </div>
+
+  <h1>5 задач, которые ИИ <em>уже сейчас</em> делает за вас</h1>
+
+  <p class="hero-sub">На ваших запросах. Без программирования. С реальными примерами того, как это меняет рабочий день.</p>
+
+  <div class="hero-meta">
+    <span>Анна Райская</span>
+    <span class="divider"></span>
+    <span><strong>Мастер-класс 20 мая</strong></span>
+  </div>
+</section>
+
+
+<section class="intro">
+  <div class="intro-label">Перед тем, как начнём</div>
+  <h2>Здравствуйте!</h2>
+
+  <p>За последний год мне в личные сообщения написали сотни людей с одним и тем же вопросом: «Анна, я не знаю, для чего мне ИИ. Понимаю, что надо вникнуть, но с чего начать?»</p>
+
+  <p>Маргарита — риэлтор с 30-летним стажем. Ольга — заместитель директора крупного концерна. Артём — у него медицинская расходка по госзакупкам. Екатерина — научный сотрудник. Лидия — бухгалтер, который завёл интернет-магазин и теперь ведёт Дзен. Все они приходят ко мне с одной фразой: «Хочу разобраться, но не понимаю, с какой стороны».</p>
+
+  <p>А вот Артём сформулировал точнее всех — и я думаю, эта мысль откликнется многим.</p>
+
+  <div class="pull-quote">
+    <div class="pull-quote-mark">«</div>
+    <p class="pull-quote-text">Я могу миллионером стать. Или потерять через 3–5 лет бизнес и пойти в найм, если не успею реализовать всё.</p>
+    <div class="pull-quote-attr">— Артём, мой ученик</div>
+  </div>
+
+  <p>Я подумала: пора собрать честный, человеческий гайд. Без терминов из стартап-пресс-релизов. Без «революционных технологий». Просто — пять самых частых задач, которые мои ученики реально решают с помощью ИИ прямо сейчас.</p>
+
+  <p><strong>Это БАЗА.</strong> Возможности ИИ сильно шире и сложнее — там и автономные агенты, которые работают за вас, пока вы спите, и сложные интеграции с CRM и базами знаний, и собственные продукты, которые можно продавать. Но всё это начинается с одной простой вещи: с понимания, что вообще можно делегировать машине.</p>
+
+  <p>Поэтому начнём с базы. С пяти задач, на которых вы сами поймёте, как это меняет жизнь. А дальше — на мастер-классе 20 мая — мы вместе соберём один такой ИИ-сервис под ваши документы. С нуля. Без программирования. Не теорию — рабочую ссылку.</p>
+
+  <p class="poehali">Поехали.</p>
+</section>
+
+
+<section class="task">
+  <div class="task-header">
+    <div class="task-num">01</div>
+    <div class="task-meta">Задача первая</div>
+  </div>
+
+  <h2 class="task-title">Тонете в документах? Пусть ИИ <em>читает их за вас</em></h2>
+
+  <div class="quotes">
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Маргарита, риэлтор</span>
+        <span class="quote-role">— 30 лет в недвижимости</span>
+      </div>
+      <p class="quote-text">Нужен помощник для сбора и сортировки информации в сети — будь то объект недвижимости или новый закон, постановление, прецедент.</p>
+    </div>
+
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Ольга, юрист в управляющей компании ЖКХ</span>
+        <span class="quote-role">— 43 года</span>
+      </div>
+      <p class="quote-text">На каждом сотруднике у нас висит обязанностей, которых на троих бы хватило. Я совмещаю работу зам.директора с работой начальника юр.отдела и юриста — и сама руками письма пишу, и в суды хожу.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Что не работает в обычном подходе</div>
+    <p>Документы съедают часы каждый день. Юрист читает договор — два часа. Бухгалтер разбирает акты — полдня. Эксперт изучает длинное исследование перед консультацией — вечер пропал. И самое обидное — большая часть этого времени уходит не на анализ, а на «продирание сквозь текст», чтобы найти нужное.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Как делает ИИ</div>
+    <p>Вы загружаете документ — договор, акт, отчёт, инструкцию, исследование — и получаете суть за секунды. Не общее описание «о чём документ», а конкретные ответы на ваши вопросы: какие там ключевые условия, есть ли скрытые риски, какие цифры важны, что меняется по сравнению с прошлой версией.</p>
+    <p>Это работает, потому что современные ИИ-модели реально умеют читать текст. Не «угадывают», а извлекают информацию. Главное — правильно собрать систему, чтобы ИИ не галлюцинировал и работал именно с вашим документом, а не выдумывал.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Было и стало</div>
+    <div class="ba-grid">
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Юрист читает 30-страничный договор два часа, делает пометки на полях, потом ещё час пишет резюме для коллеги.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Загружает PDF в свой сервис. Через 20 секунд получает ключевые условия, риски, нестыковки, готовое резюме. Час высвобожден.</div>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">HR смотрит 50 резюме на вакансию руками. Глаз замыливается уже на десятом.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Сервис прогоняет все 50 через критерии вакансии. На столе — короткий список из 7 кандидатов с обоснованием.</div>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Эксперт перед консультацией тратит вечер на изучение материалов клиента — отчёты, презентации, переписки.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Загружает всё в свой ассистент. Через 5 минут знает контекст лучше клиента: главные проблемы, упущения, на что обратить внимание.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="task">
+  <div class="task-header">
+    <div class="task-num">02</div>
+    <div class="task-meta">Задача вторая</div>
+  </div>
+
+  <h2 class="task-title">Утомляют однотипные переписки? <em>Делегируйте их ИИ</em></h2>
+
+  <div class="quotes">
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Артём, медицинская расходка</span>
+        <span class="quote-role">— B2B-продажи, госзакупки</span>
+      </div>
+      <p class="quote-text">Я хочу наладить B2B холодный прозвон. Многая медицина продаётся на стадии подготовки к закупке. В идеале — на 100% автоматизировать. Ну или хотя бы рутинную тупую часть, где человек может легко профукать вспышку. Типа: «мы договорились с вами созвониться 14 августа, обещали дать ответ, что там с ответом».</p>
+    </div>
+
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Леонид</span>
+        <span class="quote-role">— продажи на Авито</span>
+      </div>
+      <p class="quote-text">Делегировать рутину, общение с клиентами, размещение объявлений.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Что не работает в обычном подходе</div>
+    <p>Однотипные переписки коварны. Каждая по отдельности — две минуты. Но за день их 30. За неделю — больше сотни. Это серьёзные часы, которые уходят на то, что мог бы делать стажёр. Но стажёр не всегда есть, а если есть — он ошибается, забывает, отвлекается. И главное: вы всё равно проверяете.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Как делает ИИ</div>
+    <p>ИИ-помощник для переписок отвечает на типовые вопросы вашим голосом и в вашем стиле. Не «универсальные ответы от нейросети», а именно так, как ответили бы вы — он учится на ваших прошлых переписках. Сложные случаи передаёт вам. С простыми справляется сам — 24/7, без выходных, без «забыл ответить».</p>
+    <p>Для предпринимателей и экспертов это бот, который ведёт клиента до момента покупки. Для людей в найме — помощник для рабочей переписки, который пишет черновики писем коллегам в вашем стиле.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Было и стало</div>
+    <div class="ba-grid">
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Эксперт каждый день отвечает в личных сообщениях на одинаковые «сколько стоит?», «когда можно?». Час в день минимум.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Бот отвечает на типовые вопросы, передаёт эксперту только тех, кто реально готов записаться.</div>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Менеджер забыл напомнить клиенту про созвон 14 августа. Клиент выбрал конкурента. Минус сделка.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Агент сам следит за расписанием, сам пишет «обещали дать ответ, что там с ответом» — в вашем стиле, в нужный момент.</div>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Продавец на Авито в одиночку отвечает на 40 сообщений в день про одни и те же вещи.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Помощник отвечает на стандартные вопросы, продавец подключается только когда клиент готов покупать.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="task">
+  <div class="task-header">
+    <div class="task-num">03</div>
+    <div class="task-meta">Задача третья</div>
+  </div>
+
+  <h2 class="task-title">Утопаете в информации? <em>ИИ найдёт нужное за секунды</em></h2>
+
+  <div class="quotes">
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Сергей</span>
+        <span class="quote-role">— хобби-исследователь, 42 года</span>
+      </div>
+      <p class="quote-text">Меня интересует поиск и обработка информации в интернете, компактный пересказ статей, мнений, содержания книг.</p>
+    </div>
+
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Антон</span>
+        <span class="quote-role">— перепродажа железнодорожных запчастей</span>
+      </div>
+      <p class="quote-text">Как искать максимально точную техническую или научную информацию? В интернете много недостоверной, авторской накопипастенной информации и статей.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Что не работает в обычном подходе</div>
+    <p>Гугл выдаёт 10 страниц результатов. Половина — реклама, треть — копипаст одной и той же статьи, остальное — общие фразы. Чтобы найти именно то, что нужно, надо открыть 20 вкладок, прочитать каждую по диагонали и собрать картину в голове. На простой вопрос — 40 минут. А таких вопросов в день несколько.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Как делает ИИ</div>
+    <p>ИИ-поисковик (Perplexity, GigaSearch, Yandex Нейро) выдаёт не список ссылок, а готовый ответ с указанием источников. Видно сразу — откуда информация, что говорят разные источники, где расхождения. Можно задать уточняющий вопрос — поисковик донапросит уже именно по вашему контексту.</p>
+    <p>Для тех, у кого есть своя база — документы, наработки, переписки — собирается персональный поиск: задаёте вопрос, получаете ответ именно по своим материалам, не путаясь, в каком файле это было.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Было и стало</div>
+    <div class="ba-grid">
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Маргарите как риэлтору нужно узнать про новое постановление по сделкам с недвижимостью. Час в гугле. Большая часть — копипаст из новостей.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Спрашивает ИИ-поисковик. Получает суть постановления, ссылки на первоисточник, что изменилось по сравнению с предыдущей версией. 5 минут.</div>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Антон ищет техническую информацию по запчастям. 80% выдачи — рерайт одной и той же статьи 2018 года.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>ИИ-поисковик находит технические форумы, отраслевые издания, реальные обсуждения инженеров. Не накопипастенное, а первоисточники.</div>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Сергей хочет компактный пересказ книги или большого исследования. Читать целиком — нет времени.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Загружает текст в ИИ. Получает структурированный пересказ с ключевыми мыслями, цитатами, выводами. И может задать уточняющие вопросы.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="task">
+  <div class="task-header">
+    <div class="task-num">04</div>
+    <div class="task-meta">Задача четвёртая</div>
+  </div>
+
+  <h2 class="task-title">Не разбираетесь в цифрах? <em>Пусть ИИ объяснит</em>, что они значат</h2>
+
+  <div class="quotes">
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Ольга</span>
+        <span class="quote-role">— замдиректора по маркетингу, международный концерн</span>
+      </div>
+      <p class="quote-text">Для разработки стратегии продвижения продуктов на рынке. Для анализа нашего сайта и сайтов конкурентов. Для отработки возражений. Для сбора информации в сети — собрать базу данных по конкурентам и потенциальным партнёрам.</p>
+    </div>
+
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Юлия</span>
+        <span class="quote-role">— маркетолог, 3 направления одновременно</span>
+      </div>
+      <p class="quote-text">Маркетолог в небольшом проекте, который совмещает 3 направления. Много всего, даже слишком. Не доходят руки до автоматизации многих процессов. На некоторых этапах теряем время и, соответственно, деньги.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Что не работает в обычном подходе</div>
+    <p>У вас есть таблица с продажами, выгрузка отзывов, статистика по сайту — но всё это «мешок с картошкой по полу», как точно сказал один из моих учеников. Цифры есть, а решений из них не вытащишь без аналитика. А аналитик стоит дорого и часто говорит на своём языке.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Как делает ИИ</div>
+    <p>Аналитический помощник берёт ваши данные — таблицы, отзывы, выгрузки — и объясняет на человеческом языке: что происходит, что растёт, что падает, где скрытые закономерности. Не отчёт с непонятными графиками, а понятные выводы: «вот эта группа клиентов ушла, потому что…», «по этим товарам наценку можно поднять, и вот почему…».</p>
+    <p>Особенно мощно, когда подключаешь данные за длительный период — ИИ видит тренды и сезонность, которые глазом просто не заметить.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Было и стало</div>
+    <div class="ba-grid">
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Ольга смотрит на сайты конкурентов, пытается понять стратегию. Открывает 10 вкладок, делает заметки. Картина не складывается.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>ИИ-помощник анализирует 10 сайтов параллельно, сводит в таблицу: позиционирование, цены, тон коммуникации, акценты. Стратегия видна.</div>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Юлия теряет деньги «на некоторых этапах», но не может понять, на каких именно. Цифр много, времени разбираться — нет.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Сервис обрабатывает данные за квартал, подсвечивает три точки утечки времени и денег. Понятно, что чинить в первую очередь.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="task">
+  <div class="task-header">
+    <div class="task-num">05</div>
+    <div class="task-meta">Задача пятая</div>
+  </div>
+
+  <h2 class="task-title">Тонете в рутине? <em>Переложите её на ИИ</em></h2>
+
+  <div class="quotes">
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Артём</span>
+        <span class="quote-role">— медицинская расходка, много направлений</span>
+      </div>
+      <p class="quote-text">Я хотел бы автоматизировать отбор потенциальных закупок и заполнение данных в своей CRM, чтобы мой просчётчик не мудохался с рутиной. Моя боль — это то, что я завяз в рутине и упускаю возможность резкого прорыва, которую ИИ даёт.</p>
+    </div>
+
+    <div class="quote">
+      <div class="quote-head">
+        <span class="quote-author">Сергей</span>
+        <span class="quote-role">— гендиректор инжиниринговых компаний, 52 года</span>
+      </div>
+      <p class="quote-text">Минимизация человеческого участия по всем направлениям бизнеса. Если мы создадим мне цифровую «Ирину Ивановну», которая будет всегда рядом и в одном лице будет решать все мои вопросы — буду считать, что уровень моего цифрового дзена в моменте зашкалил!</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Что не работает в обычном подходе</div>
+    <p>Рутина — это коварная штука. Каждая задача по отдельности кажется маленькой: «ну пять минут же». Но из этих пяти минут в день складываются часы в неделю и недели в год. Самое обидное — рутина не двигает дело вперёд. Она просто удерживает на месте.</p>
+    <p>Артём очень точно сформулировал главную боль: «завяз в рутине и упускаю возможность резкого прорыва». Это про всех, кто хочет вырасти, но физически не успевает — потому что львиная доля времени уходит на повторяющееся.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Как делает ИИ</div>
+    <p>Тут не один сервис, а связка. ИИ-агент берёт на себя повторяющиеся задачи: заполняет шаблоны, обрабатывает входящие, разносит данные между файлами, готовит типовые письма, формирует акты и счета. Работает фоном, без вашего участия.</p>
+    <p>И самое интересное: с каждой автоматизированной задачей у вас высвобождается время — и вы можете заняться тем, что действительно двигает дело вперёд. Стратегией, новыми направлениями, развитием команды. Тем, для чего нужны вы как человек.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-label">Было и стало</div>
+    <div class="ba-grid">
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Артём с командой обрабатывает тендерные документы вручную. Часть закупок проходит мимо просто потому, что не успели увидеть.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Агент мониторит площадки, отбирает закупки по критериям, заполняет данные в CRM. Команда работает только с тем, что уже отобрано.</div>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Сергей-директор каждый день отвечает на одни и те же вопросы команды: «как сделать?», «где найти?», «какой регламент?».</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>Цифровая «Ирина Ивановна» отвечает команде на типовые вопросы, директор разбирается только со сложными случаями.</div>
+        </div>
+      </div>
+
+      <div class="ba">
+        <div class="ba-row before">
+          <div class="ba-marker">Было</div>
+          <div class="ba-text">Бухгалтер-аутсорсер ведёт 10 клиентов, потому что больше физически не успевает — ручная первичка.</div>
+        </div>
+        <div class="ba-row after">
+          <div class="ba-marker">Стало</div>
+          <div class="ba-text"><span class="ba-arrow">→</span>ИИ распознаёт первичные документы и через 1С создаёт проводки. Бухгалтер ведёт 25 клиентов с тем же временем работы.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="outro">
+  <div class="outro-label">И это только начало</div>
+  <h2>Это БАЗА. А дальше — глубже</h2>
+
+  <p>Пять задач, которые я разобрала — это начало. Большинство людей начинают именно с них: с документов, переписок, поиска информации, аналитики и рутины. Этого хватает, чтобы вернуть себе несколько часов в день.</p>
+
+  <p><strong>Но возможности ИИ сильно шире.</strong></p>
+
+  <p>Дальше идут вещи посложнее. ИИ-агенты, которые работают за вас, пока вы спите — мониторят данные, обрабатывают заявки, ведут клиентов по воронке. Сложные интеграции с вашей CRM, базой знаний, корпоративными системами. Собственные ИИ-продукты, которые можно продавать — как услугу, как сервис по подписке, как готовое решение под нишу.</p>
+
+  <p>Помните Артёма из начала? Он точно сформулировал развилку, на которой сейчас находятся очень многие. Но есть и другая интонация — спокойная, без давления. Вот как это звучит у Александра, ещё одного моего ученика.</p>
+
+  <div class="pull-quote">
+    <div class="pull-quote-mark">«</div>
+    <p class="pull-quote-text">Понимая, что пенсия не за горизонтом, было бы неплохо открыть какой-то бизнес или несколько, используя ИИ. Рассчитываю напитаться оптимизмом, идеями и узнать реальные истории успеха людей, готовых действовать здесь и сейчас.</p>
+    <div class="pull-quote-attr">— Александр, 53 года, мой ученик</div>
+  </div>
+
+  <p>Александр — начальник отдела госзакупок в бюджетной организации. И мне кажется, эти две интонации — Артёма и Александра — отлично показывают весь спектр. Кто-то приходит к ИИ из страха упустить момент. Кто-то — из спокойного желания открыть для себя что-то новое и заработать. Оба сценария одинаково рабочие.</p>
+
+  <p>Главное — не откладывать. Те, кто разберётся, как использовать ИИ в работе и бизнесе сейчас — получат преимущество, которое будет работать на них годами. Я не нагнетаю, я просто смотрю и вижу: разница между теми, кто начал полгода назад, и теми, кто пока думает — растёт каждый месяц.</p>
+
+  <div class="cta-section">
+    <h3>С чего начать</h3>
+    <p>Начните с того, что вам ближе. С документов — если в них тонете. С переписок — если они съедают день. С аналитики — если устали смотреть на цифры и не понимать, что с ними делать.</p>
+
+    <p class="cta-line">На мастер-классе 20 мая мы вместе соберём <strong>один такой сервис</strong> — для работы с документами.</p>
+
+    <p>Не теорию. Не обзор возможностей. Не «вот так это могло бы выглядеть». А рабочую ссылку, которую вы откроете на следующий день и будете пользоваться.</p>
+
+    <p class="cta-line"><strong>Без программирования. С нуля. За 2 часа.</strong></p>
+
+    <p>Это первый шаг. Маленький, конкретный, рабочий. С которого всё начинается.</p>
+  </div>
+
+  <div class="signature">
+    <div class="signature-meet">До встречи 20 мая.</div>
+    <div class="signature-text">Экспериментируйте!</div>
+    <div class="signature-text">С любовью,</div>
+    <div class="signature-name">— Анна Райская</div>
+  </div>
+</section>
+
+
+<div class="footer">
+  Гайд участникам · <strong>Мастер-класс 20 мая</strong> · ИИ-сервис за 2 часа
+</div>
+
+</div>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.task, .quote, .ba, .pull-quote').forEach(el => {
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
